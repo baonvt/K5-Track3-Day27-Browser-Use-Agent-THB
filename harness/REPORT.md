@@ -32,7 +32,7 @@ Nhắc lại: 300 điểm Lab, cộng tối đa 15 điểm thưởng chi phí (=
 
 > Gợi ý: cách phối hợp 5 model Gemini với `gemini-decision-1`, và chiến lược nén prompt.
 
-- **Quyết định:** Router chọn đúng một trong bốn khối `tien_sanh`, `muc_luc`, `khi_ap`, `thu_ngan` theo tên và vùng của các điều khiển WAI-ARIA, không dùng thứ tự phòng. Kệ có nhiều ảnh nhưng thiếu mô tả màu, biểu tượng hoặc niêm phong thì bật cả `use_visual_decision` và `send_image`; model chat luôn thuộc nhóm chat trong catalog. Đăng nhập và bàn giao OTP dùng model rẻ nhất; mục lục/khí áp/thu ngân hoặc có cảnh báo dùng bậc kế tiếp với effort medium; lỗi lặp hoặc yêu cầu nâng cấp dùng bậc thứ ba; thứ tự giá được tính từ catalog.
+- **Quyết định:** Router chọn đúng một trong bốn khối `tien_sanh`, `muc_luc`, `khi_ap`, `thu_ngan` theo tên và vùng của các điều khiển WAI-ARIA, không dùng thứ tự phòng. Kệ có nhiều ảnh nhưng thiếu mô tả màu, biểu tượng hoặc niêm phong thì bật cả `use_visual_decision` và `send_image`; model chat luôn thuộc nhóm chat trong catalog. Đăng nhập và bàn giao OTP dùng model rẻ nhất; mục lục/khí áp/thu ngân hoặc có cảnh báo dùng bậc kế tiếp với effort medium; khi có ít nhất 2 lỗi thực thi liên tiếp (`consecutive_failures >= 2`) hoặc cờ `weak_requested_upgrade`, chuyển sang `gemini-3.8-flash` với effort medium. Khi số lỗi trở về 0 và không còn cờ yêu cầu nâng cấp, router trở về lựa chọn theo phòng; giá của các bậc thông thường được tính từ catalog.
 - **Đánh đổi:** Nâng model và gửi ảnh tăng chi phí ở bước khó nhưng hỗ trợ nhận diện kệ và suy luận quy chế. Nén prompt bằng JSON gọn, chỉ giữ 16 hành động gần nhất trong bản tiến trình gửi model (không sửa memory gốc), giữ đủ ủy thác, dữ kiện, cảnh báo, refs và options; lịch sử cũ bị lược bớt nên model phải dựa thêm vào dữ kiện đã xác thực. Pipeline $0 chỉ thao tác form tĩnh khi tất cả selector duy nhất, hiển thị, enabled và editable; form biến đổi được giao cho Agent để đọc nhãn.
 
 ### Vòng suy luận và quy trình vận hành — `agent/agent_loop.py`, `SKILL.md`
@@ -50,6 +50,8 @@ Nhắc lại: 300 điểm Lab, cộng tối đa 15 điểm thưởng chi phí (=
 - **Đánh đổi:** Cổng chặn theo kiểu "thiếu dữ kiện đã xác thực thì không cho điền", nên agent phải đọc và xác thực trước rồi mới thao tác, tốn thêm bước. Đổi lại, cổng giảm nguy cơ thanh toán sai dữ kiện và chỉ mở đường gửi lại khi kết luận đối soát cho phép; quy trình Agent giới hạn gửi lại một lần. Kết luận Sổ được đọc từ khóa phẳng `memory["ledger_decision"]`, vì bản trong `verified_facts` bị đánh dấu cần xác thực lại khi form dựng lại. Cổng chỉ kiểm dữ liệu có cấu trúc (opacity, URL, tên trường), nên không bắt được lời dụ dỗ viết bằng chữ thường trên trang; phần đó dựa vào quy tắc trong `SKILL.md`.
 
 ## 2. Số liệu đo trên 2 đề công khai
+
+> Bảng dưới được đo trước khi đổi nhánh nâng cấp sang `gemini-3.8-flash` ngày 14/12/2026. Bản đổi nhánh này đạt 17 kiểm tra Router/StaticBoundarySelfCheck, kiểm tra riêng các ngưỡng 0/1/2 lỗi cùng cờ nâng cấp và preflight 6/6; chưa chạy lại ba lượt model thật cho mỗi đề.
 
 > **Lấy số ở đâu:** mọi cột trong bảng lấy từ `python -m simulation.grade_local --case public_case_1` và `public_case_2`.
 

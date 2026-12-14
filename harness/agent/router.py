@@ -75,9 +75,11 @@ def select_model(snapshot: Snapshot, ctx: StepContext) -> ModelRoute:
     failures = int(ctx.get("consecutive_failures") or 0)
     upgrade = failures >= 2 or bool(ctx.get("weak_requested_upgrade"))
     sensitive = not otp and (context_id in ("muc_luc", "thu_ngan", "khi_ap") or bool(snapshot.get("alerts")))
-    tier = 2 if upgrade else (1 if sensitive else 0)
+    tier = 1 if sensitive else 0
     models = _chat_tiers()
     model = models[min(tier, len(models) - 1)] if models else cheapest_chat_model()
+    if upgrade:
+        model = "gemini-3.8-flash"
     return {
         "model": model,
         "reasoning_effort": "medium" if sensitive or upgrade else "low",
@@ -87,5 +89,5 @@ def select_model(snapshot: Snapshot, ctx: StepContext) -> ModelRoute:
         "use_visual_decision": visual,
         "context_id": context_id,
         "subgoal": SUBGOALS[context_id],
-        "reason": f"nhãn WAI-ARIA: {context_id}; thị giác={visual}; bậc model={tier + 1}",
+        "reason": f"nhãn WAI-ARIA: {context_id}; thị giác={visual}; model={model}; nâng cấp={upgrade}",
     }
