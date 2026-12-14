@@ -79,7 +79,7 @@ def select_model(snapshot: Snapshot, ctx: StepContext) -> ModelRoute:
     models = _chat_tiers()
     model = models[min(tier, len(models) - 1)] if models else cheapest_chat_model()
     if upgrade:
-        model = "gemini-3.8-flash"
+        model = "gemini-3.5-flash-lite"
     return {
         "model": model,
         "reasoning_effort": "medium" if sensitive or upgrade else "low",
