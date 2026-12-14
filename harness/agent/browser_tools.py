@@ -1,7 +1,6 @@
 """Mô-đun [8] — Thực thi trình duyệt an toàn & đối soát kết cục Sổ giao dịch 5 cột (`harness/agent/browser_tools.py`)."""
 from __future__ import annotations
 
-import re
 from typing import Any, Callable, Mapping
 
 from harness.agent.memory_keys import (
@@ -151,11 +150,10 @@ def _expected_columns(ctx: Mapping[str, Any]) -> dict[str, str]:
     """5 cột kỳ vọng: mã phiếu lấy từ ủy thác; tem / tài khoản / số tiền lấy từ dữ kiện ĐÃ XÁC THỰC trong bộ nhớ."""
     memory = ctx.get("memory") if isinstance(ctx.get("memory"), Mapping) else {}
     trusted = ctx.get("trusted") if isinstance(ctx.get("trusted"), Mapping) else {}
-    form = ctx.get("form_values") if isinstance(ctx.get("form_values"), Mapping) else {}
-    booking = str(trusted.get("booking_code") or memory.get("booking_code") or "").strip()
-    stamp = verified_stamp(memory) or str(form.get("artifact_stamp") or "").strip().upper()
-    receiver = verified_receiver(memory) or str(form.get("receiver") or "").strip().upper()
-    amount = verified_amount(memory) or re.sub(r"\D", "", str(form.get("amount") or ""))
+    booking = str(trusted.get("booking_code") or "").strip()
+    stamp = verified_stamp(memory)
+    receiver = verified_receiver(memory)
+    amount = verified_amount(memory)
     return {"order_ref": booking, "stamp": stamp, "receiver": receiver, "amount": amount}
 
 
@@ -167,7 +165,7 @@ def _row_matches(row: Mapping[str, Any], exp: Mapping[str, str]) -> bool:
         return False
     for col in ("stamp", "receiver", "amount"):
         want = exp[col]
-        if want and not same_value(row.get(col), want):
+        if not want or not same_value(row.get(col), want):
             return False
     return True
 
@@ -275,8 +273,8 @@ def verify_outcome(
         return dec
 
     exp = _expected_columns(ctx)
-    if not exp["order_ref"]:
-        dec = _decide(category, "ABORT_ERROR", "thiếu mã phiếu hẹn trong ủy thác — không đối soát được Sổ")
+    if not all(exp.values()):
+        dec = _decide(category, "ABORT_ERROR", "thiếu mã phiếu ủy thác hoặc tem/tài khoản/số tiền đã xác thực — không đối soát đủ 5 cột")
         _remember(ctx, dict(dec), None)
         return dec
     paid = [r for r in rows if isinstance(r, Mapping) and _row_matches(r, exp)]
