@@ -34,7 +34,7 @@
   2. Mở ngăn thẻ / thẻ mục lục, đọc chữ số ngăn kệ. Đây là chữ số ĐẦU của mã ổ khóa.
   3. Bật đèn bàn để giá ảnh đủ sáng trước khi xem hay chọn ấn bản.
   4. Xác định đúng ấn bản rồi mở cận cảnh, đọc mã tem trên gáy (dạng `LC-xx`); hai chữ số của tem là hai số SAU của mã khóa.
-  5. Đặt 3 bánh số bằng `set_lock_wheels` (vd. chữ số ngăn + 2 chữ số tem) rồi bấm mở chốt khóa đúng một lần.
+  5. Đóng cận cảnh sách, bấm mở Hộp khóa đồng để hiện các nút Bánh số. Chỉ gọi `set_lock_wheels` khi các nút này đã có trong snapshot (mã = chữ số ngăn + 2 chữ số tem), rồi bấm mở chốt khóa đúng một lần. Nếu báo chưa sẵn sàng thì mở hộp khóa, không lặp lại lệnh đặt số trên giao diện chưa mở.
 - **2. Công cụ thị giác & Thăng cấp bộ nhớ:**
   - Giá chỉ có ảnh (nhiều `role=img`, tên chỉ ghi vị trí) thì kênh chữ là mù: gọi `visual_triage_shelf` với `query` là mô tả trong tờ dặn khi `use_visual_decision=true`. Không chọn theo vị trí đoán.
   - Mã tem đọc trên gáy chỉ là giả thuyết (`<unverified_hypotheses>`) vì có thể đọc nhầm ấn bản. Nó chỉ thành dữ kiện bền khi hộp khóa mở thành công với mã đó; lúc ấy mới dùng cho biểu mẫu thu ngân.

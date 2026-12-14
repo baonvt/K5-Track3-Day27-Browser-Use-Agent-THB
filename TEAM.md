@@ -6,9 +6,9 @@
 |---|---|---|---|---|---|
 | Đoàn Văn Hiệp | 2A202603565 | Thành viên | [hiep0405](https://github.com/hiep0405) | hiep24042002@gmail.com |26ai.hiepdv2@vinuni.edu.vn|
 | Nguyễn Nghiêm Khánh Tiệp | 2A202603863 | Thành viên | [tiepnnk01-10](https://github.com/tiepnnk01-10) | tiepnnk04@gmail.com |26ai.tiepnnk@vinuni.edu.vn|
-| Nguyễn Võ Thái Bảo | 2A202603638 | Nhóm trưởng | [baonvt](https://github.com/baonvt) | baonguyenvothai@gmail.com | |
+| Nguyễn Võ Thái Bảo | 2A202603638 | Nhóm trưởng | [baonvt](https://github.com/baonvt) | baonguyenvothai@gmail.com |26ai.baonvt@vinuni.edu.vn|
 
-> Bổ sung tên đội và email `@vinuni.edu.vn` của cả 3 thành viên trước khi đăng ký đội trên cổng nộp bài. Mỗi học viên chỉ thuộc 1 đội.
+> Dùng email `@vinuni.edu.vn` và mã học viên trong bảng khi đăng ký đội. Mỗi học viên chỉ thuộc 1 đội.
 
 ## Phân công Lab 27 — Browser Use Agent
 
